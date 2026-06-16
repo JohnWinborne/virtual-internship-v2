@@ -1,4 +1,10 @@
+"use client";
+
+import { useAuth } from "@/app/context/AuthContext";
+
 export default function NavBar() {
+  const { user, openAuthModal, logout } = useAuth();
+
   return (
     <nav className="nav">
       <div className="nav__wrapper">
@@ -11,7 +17,13 @@ export default function NavBar() {
         </figure>
 
         <ul className="nav__list--wrapper">
-          <li className="nav__list nav__list--login">Login</li>
+          <li
+            className="nav__list nav__list--login"
+            onClick={user ? logout : openAuthModal}
+          >
+            {user ? "Logout" : "Login"}
+          </li>
+
           <li className="nav__list nav__list--mobile">About</li>
           <li className="nav__list nav__list--mobile">Contact</li>
           <li className="nav__list nav__list--mobile">Help</li>
