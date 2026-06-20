@@ -39,17 +39,22 @@ export default function AuthModal() {
       }
 
       handleSuccess();
-    } catch (err: any) {
-      if (err.code === "auth/invalid-email") {
+    } catch (err: unknown) {
+      const errorCode =
+        err && typeof err === "object" && "code" in err
+          ? String(err.code)
+          : "";
+
+      if (errorCode === "auth/invalid-email") {
         setError("Invalid email.");
-      } else if (err.code === "auth/weak-password") {
+      } else if (errorCode === "auth/weak-password") {
         setError("Password should be at least 6 characters.");
       } else if (
-        err.code === "auth/user-not-found" ||
-        err.code === "auth/invalid-credential"
+        errorCode === "auth/user-not-found" ||
+        errorCode === "auth/invalid-credential"
       ) {
         setError("User not found or incorrect password.");
-      } else if (err.code === "auth/email-already-in-use") {
+      } else if (errorCode === "auth/email-already-in-use") {
         setError("This email is already registered.");
       } else {
         setError("Something went wrong. Please try again.");
