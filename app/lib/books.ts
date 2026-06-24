@@ -21,6 +21,8 @@ type BookStatus = "selected" | "recommended" | "suggested";
 
 const BOOKS_API =
   "https://us-central1-summaristt.cloudfunctions.net/getBooks";
+const BOOK_API =
+  "https://us-central1-summaristt.cloudfunctions.net/getBook";
 
 function asBookArray(data: Book | Book[] | null): Book[] {
   if (!data) return [];
@@ -56,4 +58,20 @@ export async function getForYouBooks() {
     recommended,
     suggested,
   };
+}
+
+export async function getBookById(id: string): Promise<Book | null> {
+  try {
+    const response = await fetch(`${BOOK_API}?id=${id}`, {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      return null;
+    }
+
+    return (await response.json()) as Book;
+  } catch {
+    return null;
+  }
 }
